@@ -35,8 +35,7 @@ describe("Cinematic intro video integration", () => {
 
       const video = container.querySelector("video") as HTMLVideoElement | null;
       expect(video).not.toBeNull();
-      const sources = Array.from(video?.querySelectorAll("source") ?? []).map((source) => source.getAttribute("src"));
-      expect(sources).toEqual([VIDEO_SRC, REPO_VIDEO]);
+      expect(video?.getAttribute("src")).toBe(VIDEO_SRC);
       expect(video?.muted).toBe(true);
       expect(video?.playsInline).toBe(true);
       expect(video?.autoplay).toBe(true);
@@ -125,6 +124,23 @@ describe("Cinematic intro video integration", () => {
     expect(container.querySelector("video")).toBeNull();
     expect(container.querySelector(".arch-intro")).not.toBeNull();
     expect(screen.getByRole("button", { name: /skip intro/i })).toBeInTheDocument();
+  });
+
+  it("takes the film from the repository when the project's own copy cannot be read", () => {
+    const { container } = renderHome();
+    fireEvent.click(screen.getByRole("button", { name: /open invitation/i }));
+
+    const video = container.querySelector("video");
+    expect(video?.getAttribute("src")).toBe(VIDEO_SRC);
+
+    // A fresh import has no asset store of its own, so the repository's copy takes over.
+    fireEvent.error(video!);
+    expect(container.querySelector("video")?.getAttribute("src")).toBe(REPO_VIDEO);
+
+    // Only when neither copy can be read does the photographic sequence stand in.
+    fireEvent.error(container.querySelector("video")!);
+    expect(container.querySelector("video")).toBeNull();
+    expect(container.querySelector(".arch-intro")).not.toBeNull();
   });
 
   it("respects prefers-reduced-motion by skipping directly to the invitation", () => {

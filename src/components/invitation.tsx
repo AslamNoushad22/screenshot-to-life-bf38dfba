@@ -102,6 +102,9 @@ export function OpeningScreen({ onOpen, leaving = false, film = null, onGone }: 
 export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, hold = false }: { onComplete: () => void; videoSrc?: string; fallbackSrc?: string; onVisible?: (video?: HTMLVideoElement) => void; hold?: boolean }) {
   const [scene, setScene] = useState<"thread" | "arch">("thread");
   const [videoFailed, setVideoFailed] = useState(false);
+  const [sourceIndex, setSourceIndex] = useState(0);
+  // The project's own copy of the film first, the repository's copy when that store is absent.
+  const filmSources = [videoSrc, fallbackSrc].filter((src): src is string => Boolean(src));
   const [videoStage, setVideoStage] = useState<"playing" | "holding" | "fading">("playing");
   const skipRef = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -109,7 +112,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const heldRef = useRef(false);
   const highlightRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
-  const usingVideo = Boolean(videoSrc && !videoFailed);
+  const usingVideo = !videoFailed && Boolean(filmSources[sourceIndex]);
 
   // Tell the opening screen the photographic fallback is up instead of the film.
   useEffect(() => {
@@ -247,6 +250,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
         <>
         <video
           ref={videoRef}
+          src={filmSources[sourceIndex]}
           poster={thread}
           crossOrigin="anonymous"
           autoPlay
@@ -269,11 +273,13 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
             }
           }}
           onEnded={handleVideoEnded}
-          onError={() => setVideoFailed(true)}
-        >
-          <source src={videoSrc} type="video/mp4" />
-          {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
-        </video>
+          onError={() => {
+            // One copy of the film that cannot be read only means the next one is tried; the
+            // photographic sequence stands in when neither of them can.
+            if (sourceIndex + 1 < filmSources.length) setSourceIndex(sourceIndex + 1);
+            else setVideoFailed(true);
+          }}
+        />
         <ArchAnnouncement highlightRef={highlightRef} inkRef={inkRef} />
         </>
       ) : (
