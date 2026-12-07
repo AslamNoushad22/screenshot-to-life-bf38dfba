@@ -118,22 +118,16 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const sourceIndexRef = useRef(0);
   const failedSourceRef = useRef(-1);
   const advanceFilmSource = () => {
-    // A broken copy announces itself twice — the error event and the rejected play() — so a
-    // source that has already reported a failure cannot consume a second handover.
-    const current = sourceIndexRef.current;
+    // A broken copy announces itself twice — the error event and the rejected play() — and both
+    // arrive while the element still points at that copy. Count the copy that actually failed,
+    // not the index we have already moved on to, so one broken copy costs exactly one handover.
+    const el = videoRef.current;
+    const failing = String(el?.currentSrc || el?.src || "");
+    const observed = filmSources.findIndex((src) => failing === src || failing.endsWith(src));
+    const current = observed >= 0 ? observed : sourceIndexRef.current;
     if (failedSourceRef.current === current) return;
     failedSourceRef.current = current;
     const next = current + 1;
-    const el = videoRef.current;
-    console.info("[advance]", {
-      current,
-      next,
-      src: String(el?.currentSrc || el?.src || "").slice(0, 70),
-      code: el?.error?.code ?? null,
-      message: el?.error?.message ?? null,
-      ready: el?.readyState ?? null,
-      network: el?.networkState ?? null,
-    });
     if (next < filmSources.length) {
       sourceIndexRef.current = next;
       videoStartedRef.current = false;
