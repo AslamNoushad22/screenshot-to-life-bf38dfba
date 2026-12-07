@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route as IndexRoute } from "@/routes/index";
 
 import introVideo from "@/assets/invitation-intro.mp4.asset.json";
+import { REPO_VIDEO } from "@/lib/media";
 
 const VIDEO_SRC = introVideo.url;
 
@@ -34,7 +35,8 @@ describe("Cinematic intro video integration", () => {
 
       const video = container.querySelector("video") as HTMLVideoElement | null;
       expect(video).not.toBeNull();
-      expect(video?.getAttribute("src")).toBe(VIDEO_SRC);
+      const sources = Array.from(video?.querySelectorAll("source") ?? []).map((source) => source.getAttribute("src"));
+      expect(sources).toEqual([VIDEO_SRC, REPO_VIDEO]);
       expect(video?.muted).toBe(true);
       expect(video?.playsInline).toBe(true);
       expect(video?.autoplay).toBe(true);

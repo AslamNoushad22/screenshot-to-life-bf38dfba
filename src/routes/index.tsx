@@ -4,6 +4,7 @@ import { CinematicIntro, Countdown, DuaSection, EventDetails, InvitationActions,
 import type { FilmSource } from "@/components/thread-match-cut";
 import { coupleNames, event } from "@/lib/event";
 import introVideo from "@/assets/invitation-intro.mp4.asset.json";
+import { REPO_VIDEO } from "@/lib/media";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -51,7 +52,7 @@ function Index() {
       <InvitationActions />
       <DuaSection />
     </main>}
-    {phase === "intro" && <CinematicIntro onComplete={complete} videoSrc={introVideo.url} onVisible={markFilmReady} hold={curtain} />}
+    {phase === "intro" && <CinematicIntro onComplete={complete} videoSrc={introVideo.url} fallbackSrc={REPO_VIDEO} onVisible={markFilmReady} hold={curtain} />}
     {/* The opening card stays above the waiting film until its gold thread has become the film's. */}
     {(phase === "closed" || (phase === "intro" && curtain)) && <OpeningScreen onOpen={open} leaving={phase === "intro"} film={film} onGone={liftCurtain} />}
     </>

@@ -31,7 +31,7 @@ use the editor.
 ## Invitation architecture
 - Keep all event facts and calendar/countdown/share derivations in `src/lib/event.ts` so every guest-facing value stays consistent.
 - Keep the invitation as one explicitly requested scrolling experience at `/`, with client-side opening state; no backend or persistent guest data is needed.
-- Use optimized generated WebP photography through asset pointers with CSS cinematic transitions; an optional video source may replace the sequence without requiring a missing media request.
+- Keep guest-facing media inside the repository: photographs as files under `public/media` referenced by path from `src/lib/media.ts`, and the intro film offered to the `<video>` as ordered sources (the project's own asset store first, the repository's copy on GitHub second) so a fresh copy of the repository reproduces the invitation.
 - Define invitation styling and control variants in the central design system to preserve its visual identity across all sections.
 - Render cinematic typography directly over a photographic architectural paper surface and transform both in one camera container so text stays attached; share letter tokens and mount the final HTML letter behind the intro for an accessible continuous handoff.
 - Position reveal text in the original photograph's paper coordinates with multiply blending; reveal the lettering in stages before moving the shared photograph/text camera container to preserve material integration.
