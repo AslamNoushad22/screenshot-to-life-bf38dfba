@@ -12,8 +12,58 @@ function FineDivider() {
   return <div className="fine-divider" aria-hidden="true"><span /></div>;
 }
 
-function StationeryCorners() {
-  return <>{(["tl", "tr", "br", "bl"] as const).map(corner => <svg key={corner} className={`stationery-corner corner-${corner}`} viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L30 14 L42 12 L40 24 L44 34 L32 36 L24 44 L16 36 L4 34 L8 24 L6 12 L18 14 Z M24 4 L24 44 M6 12 L42 36 M42 12 L6 36 M4 24 H44" /><path d="M24 13 L35 24 L24 35 L13 24 Z" /></svg>)}</>;
+const LEAF = "M0 0 C3.5 -4.6 10 -5 14 0 C10 5 3.5 4.6 0 0 Z";
+
+function FoilDefs() {
+  return <svg width="0" height="0" className="foil-defs" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="letter-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stopColor="var(--antique)" /><stop offset=".45" stopColor="var(--champagne)" /><stop offset=".55" stopColor="var(--silk)" /><stop offset=".7" stopColor="var(--champagne)" /><stop offset="1" stopColor="var(--antique)" />
+    </linearGradient>
+  </defs></svg>;
+}
+
+function CornerVine() {
+  return <g>
+    <path d="M30 22 C52 26 66 18 86 10 C96 6 106 8 110 14 C113 19 108 24 103 21 C99 18 103 13 106 16" />
+    <path d="M54 23 C60 31 70 33 78 30" />
+    <path d="M78 30 C82 28 84 31 82 34 C80 36 77 34 78 31" />
+    {[[42, 25, -12], [62, 20, -24], [72, 16, 210], [90, 8, -30], [66, 30, 20]].map(([x, y, r]) => <path key={`${x}-${y}`} className="leaf" d={LEAF} transform={`translate(${x} ${y}) rotate(${r})`} />)}
+    <circle className="berry" cx="98" cy="20" r="1.4" /><circle className="berry" cx="50" cy="16" r="1.1" />
+  </g>;
+}
+
+function EngravedCorner({ position }: { position: "tl" | "tr" | "br" | "bl" }) {
+  return <svg className={`engraved-corner corner-${position}`} viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <path className="corner-rule" d="M4 116 V4 H116 M10 110 V10 H110" />
+    <CornerVine />
+    <g transform="matrix(0 1 1 0 0 0)"><CornerVine /></g>
+    <g transform="translate(22 22)">
+      {[0, 45, 90, 135, 180, 225, 270, 315].map(r => <path key={r} className="petal" d="M0 0 C3 -4 3 -10 0 -13 C-3 -10 -3 -4 0 0 Z" transform={`rotate(${r})`} />)}
+      <circle r="3.2" className="rosette-heart" /><circle r="16" className="corner-ring" />
+    </g>
+  </svg>;
+}
+
+function FiligreeCrest({ className }: { className: string }) {
+  return <svg className={className} viewBox="0 0 260 44" aria-hidden="true" focusable="false">
+    <g className="crest-arm"><path d="M118 30 C100 30 92 18 76 20 C62 22 60 34 48 32 C40 31 38 24 44 22 C49 21 50 27 46 28" /><path d="M76 20 C70 12 58 12 50 16" />{[[96, 25, 200], [62, 26, 150], [58, 13, 190]].map(([x, y, r]) => <path key={x} className="leaf" d={LEAF} transform={`translate(${x} ${y}) rotate(${r}) scale(.8)`} />)}</g>
+    <g className="crest-arm" transform="matrix(-1 0 0 1 260 0)"><path d="M118 30 C100 30 92 18 76 20 C62 22 60 34 48 32 C40 31 38 24 44 22 C49 21 50 27 46 28" /><path d="M76 20 C70 12 58 12 50 16" />{[[96, 25, 200], [62, 26, 150], [58, 13, 190]].map(([x, y, r]) => <path key={x} className="leaf" d={LEAF} transform={`translate(${x} ${y}) rotate(${r}) scale(.8)`} />)}</g>
+    <g transform="translate(130 28)">
+      <path className="petal" d="M0 0 C-5 -7 -4 -17 0 -24 C4 -17 5 -7 0 0 Z" />
+      <path className="petal" d="M0 0 C-8 -4 -14 -12 -14 -19 C-7 -16 -2 -9 0 0 Z" /><path className="petal" d="M0 0 C8 -4 14 -12 14 -19 C7 -16 2 -9 0 0 Z" />
+      <path d="M-16 4 C-8 1 8 1 16 4" /><circle className="berry" cy="9" r="1.6" />
+    </g>
+  </svg>;
+}
+
+function OrnateDivider() {
+  return <svg className="ornate-divider" viewBox="0 0 280 24" aria-hidden="true" focusable="false">
+    <path d="M8 12 H104 M176 12 H272" className="hairline" />
+    <path d="M104 12 C112 12 114 5 120 6 C125 7 124 13 119 12 M176 12 C168 12 166 5 160 6 C155 7 156 13 161 12" />
+    <path d="M104 12 C112 12 114 19 120 18 C125 17 124 11 119 12 M176 12 C168 12 166 19 160 18 C155 17 156 11 161 12" />
+    <path className="petal" d="M140 3 L147 12 L140 21 L133 12 Z" /><circle className="rosette-heart" cx="140" cy="12" r="1.8" />
+    <circle className="berry" cx="127" cy="12" r="1.3" /><circle className="berry" cx="153" cy="12" r="1.3" />
+  </svg>;
 }
 
 function ArchComposition() {
@@ -336,27 +386,42 @@ export function InvitationLetter() {
   return (
     <section className="letter-section" id="invitation" aria-label="Your formal invitation">
       <article className="letter">
-        <StationeryCorners />
-        <p className="blessing-line">{bismillah}</p>
-        <p className="letter-intro">With the blessings of the Almighty,<br />and with immense joy and gratitude,</p>
-        <p className="families-label">Together with their families,</p>
-        <div className="couple-frame">
-        <svg className="letter-arch" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true"><path d="M2 498 V133 C2 88 100 78 155 59 S260 30 300 2 C340 30 390 40 445 59 S598 88 598 133 V498" /></svg>
-        <h2 className="letter-name">{event.bride}</h2>
-        <p className="parent-line">Daughter of {event.brideParents}</p>
-        <p className="letter-and">and</p>
-        <h2 className="letter-name">{event.groom}</h2>
-        <p className="parent-line">Son of {event.groomParents}</p>
+        <FoilDefs />
+        <div className="letter-frame" aria-hidden="true" />
+        {(["tl", "tr", "br", "bl"] as const).map(corner => <EngravedCorner key={corner} position={corner} />)}
+        <FiligreeCrest className="letter-crest crest-top" />
+        <FiligreeCrest className="letter-crest crest-bottom" />
+        <div className="letter-body">
+          <p className="blessing-line">{bismillah}</p>
+          <p className="letter-intro">With the blessings of the Almighty,<br />and with immense joy and gratitude,</p>
+          <p className="families-label">Together with their families,</p>
+          <OrnateDivider />
+          <div className="couple-frame">
+            <h2 className="letter-name">{event.bride}</h2>
+            <p className="parent-line">Daughter of {event.brideParents}</p>
+            <p className="letter-and">and</p>
+            <h2 className="letter-name">{event.groom}</h2>
+            <p className="parent-line">Son of {event.groomParents}</p>
+          </div>
+          <OrnateDivider />
+          <p className="letter-label">The Nikah</p>
+          <p className="letter-request">Request the pleasure of your presence and blessings at their Nikah ceremony.</p>
+          <div className="letter-facts">
+            <div className="letter-fact">
+              <p className="letter-label">Date &amp; Time</p>
+              <p className="letter-date">{event.dateLabel}</p>
+              <p className="letter-time">Nikah Ceremony — {event.timeLabel}<br />{event.hoursLabel.replace("–", " – ")}</p>
+            </div>
+            <div className="letter-fact">
+              <p className="letter-label">Venue</p>
+              <p className="letter-venue">{event.venue}, {event.location}</p>
+            </div>
+          </div>
+          <OrnateDivider />
+          <p className="letter-note">Your presence and duas will make this occasion even more meaningful.</p>
+          <p className="letter-regards">With love and regards,</p>
+          <p className="compliments">{event.compliments}</p>
         </div>
-        <p className="letter-request">Request the pleasure of your presence and blessings at their Nikah ceremony.</p>
-        <FineDivider />
-        <p className="letter-date">{event.dateLabel}</p>
-        <p className="letter-time">Nikah Ceremony — {event.timeLabel}<br />{event.hoursLabel.replace("–", " – ")}</p>
-        <p className="letter-venue">{event.venue}, {event.location}</p>
-        <FineDivider />
-        <p className="letter-note">Your presence and duas will make this occasion even more meaningful.</p>
-        <p className="letter-regards">With love and regards,</p>
-        <p className="compliments">{event.compliments}</p>
       </article>
     </section>
   );
