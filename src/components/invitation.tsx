@@ -124,7 +124,6 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
     if (failedSourceRef.current === current) return;
     failedSourceRef.current = current;
     const next = current + 1;
-    console.info("[advance]", { current, next, length: filmSources.length });
     if (next < filmSources.length) {
       sourceIndexRef.current = next;
       videoStartedRef.current = false;
@@ -149,6 +148,15 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const handleVideoEnded = () => {
     setVideoStage((current) => (current === "playing" ? "holding" : current));
   };
+
+  // Switching copies has to clear the previous one's failure first: an element still holding an
+  // error rejects the next copy's play() before that copy has had a chance to load.
+  const loadedIndexRef = useRef(0);
+  useEffect(() => {
+    if (!usingVideo || loadedIndexRef.current === sourceIndex) return;
+    loadedIndexRef.current = sourceIndex;
+    videoRef.current?.load?.();
+  }, [sourceIndex, usingVideo]);
 
   useEffect(() => {
     skipRef.current?.focus();
