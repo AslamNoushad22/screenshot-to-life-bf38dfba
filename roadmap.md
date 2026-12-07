@@ -5,4 +5,4 @@
 - [x] Restore the original images and intro video in this project's asset storage.
 - [x] Run the migrated tests and verify desktop and phone guest flows.
 - [x] Verify natural cinematic playback, the tracked announcement, and phone Skip Intro.
-- [x] Finish the migration ledger and report the remaining media blocker.
+- [x] Finish the migration ledger and verify every capability is complete.
