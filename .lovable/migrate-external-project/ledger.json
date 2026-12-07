@@ -1,0 +1,86 @@
+[
+  {
+    "capability": "application-code",
+    "source": "TanStack Start/React single-page invitation at /",
+    "outcome": "migrate",
+    "status": "complete",
+    "next_action": "None; the route, components, event logic, styles, and focused UI dependency are migrated."
+  },
+  {
+    "capability": "media-assets",
+    "source": "Four WebP asset pointers, one MP4 asset pointer, and one bundled WebP paper texture",
+    "outcome": "migrate",
+    "status": "blocked",
+    "next_action": "The user needs to attach the original images and MP4 (or a ZIP); the GitHub repository contains only asset pointers, and all five referenced media URLs return 404 in this project."
+  },
+  {
+    "capability": "schema",
+    "source": "No database or schema detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "records",
+    "source": "No application records or exports detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "auth-identities",
+    "source": "No authentication detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "authorization",
+    "source": "No roles or protected data detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "external-providers",
+    "source": "Google Fonts, Google Maps directions, and WhatsApp sharing",
+    "outcome": "preserve",
+    "status": "complete",
+    "next_action": "None; existing provider URLs are preserved and directions and sharing were checked in the preview."
+  },
+  {
+    "capability": "public-endpoints",
+    "source": "None detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "callbacks-webhooks-schedules",
+    "source": "None detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "secrets",
+    "source": "No environment variables or credentials detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "cutover",
+    "source": "Repository-only migration with no live backend or external caller changes",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "verification",
+    "source": "Routing, event, video, animation-tracking, and thread-path tests plus browser flows",
+    "outcome": "verify",
+    "status": "blocked",
+    "next_action": "All 19 tests and non-media desktop/phone flows pass. Verify cinematic playback and the visual opening sequence after the original media files are supplied."
+  }
+]
