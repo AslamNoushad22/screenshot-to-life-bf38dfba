@@ -10,8 +10,8 @@
     "capability": "media-assets",
     "source": "Four WebP asset pointers, one MP4 asset pointer, and one bundled WebP paper texture",
     "outcome": "migrate",
-    "status": "blocked",
-    "next_action": "The user needs to attach the original images and MP4 (or a ZIP); the GitHub repository contains only asset pointers, and all five referenced media URLs return 404 in this project."
+    "status": "complete",
+    "next_action": "None; all four original images and the original MP4 were uploaded to this project's asset storage and return successful responses."
   },
   {
     "capability": "schema",
@@ -80,7 +80,7 @@
     "capability": "verification",
     "source": "Routing, event, video, animation-tracking, and thread-path tests plus browser flows",
     "outcome": "verify",
-    "status": "blocked",
-    "next_action": "All 19 tests and non-media desktop/phone flows pass. Verify cinematic playback and the visual opening sequence after the original media files are supplied."
+    "status": "complete",
+    "next_action": "None; all 19 tests pass, natural desktop playback reaches the invitation, phone playback and Skip Intro pass, all media loads, and no runtime errors were observed."
   }
 ]
