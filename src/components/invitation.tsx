@@ -113,6 +113,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const highlightRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
   const usingVideo = !videoFailed && Boolean(filmSources[sourceIndex]);
+  console.info("[film]", filmSources.length, sourceIndex, videoFailed, scene);
   // A copy of the film that cannot be read hands over to the next one; only the last failure
   // gives the film up. The ref keeps the count right when several failures land in one tick.
   const sourceIndexRef = useRef(0);
