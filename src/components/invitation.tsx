@@ -113,6 +113,19 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const highlightRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
   const usingVideo = !videoFailed && Boolean(filmSources[sourceIndex]);
+  // A copy of the film that cannot be read hands over to the next one; only the last failure
+  // gives the film up. The ref keeps the count right when several failures land in one tick.
+  const sourceIndexRef = useRef(0);
+  const advanceFilmSource = () => {
+    const next = sourceIndexRef.current + 1;
+    if (next < filmSources.length) {
+      sourceIndexRef.current = next;
+      videoStartedRef.current = false;
+      setSourceIndex(next);
+    } else {
+      setVideoFailed(true);
+    }
+  };
 
   // Tell the opening screen the photographic fallback is up instead of the film.
   useEffect(() => {
@@ -142,14 +155,14 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch((err: unknown) => {
           const name = err && typeof err === "object" && "name" in err ? (err as { name?: string }).name : undefined;
-          if (name !== "AbortError") setVideoFailed(true);
+          if (name !== "AbortError") advanceFilmSource();
         });
       }
       const safetyTimer = window.setTimeout(() => {
         if (videoStartedRef.current) {
           handleVideoEnded();
         } else {
-          setVideoFailed(true);
+          advanceFilmSource();
         }
       }, 22000);
       return () => window.clearTimeout(safetyTimer);
@@ -276,8 +289,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
           onError={() => {
             // One copy of the film that cannot be read only means the next one is tried; the
             // photographic sequence stands in when neither of them can.
-            if (sourceIndex + 1 < filmSources.length) setSourceIndex(sourceIndex + 1);
-            else setVideoFailed(true);
+            advanceFilmSource();
           }}
         />
         <ArchAnnouncement highlightRef={highlightRef} inkRef={inkRef} />
