@@ -119,7 +119,9 @@ describe("Cinematic intro video integration", () => {
 
     const video = container.querySelector("video");
     expect(video).not.toBeNull();
+    // Neither copy of the film can be read: the project's own, then the repository's.
     fireEvent.error(video!);
+    fireEvent.error(container.querySelector("video")!);
 
     expect(container.querySelector("video")).toBeNull();
     expect(container.querySelector(".arch-intro")).not.toBeNull();
