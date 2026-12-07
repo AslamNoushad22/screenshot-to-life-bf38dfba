@@ -348,7 +348,7 @@ section[id] { scroll-margin-top: 20px; }
 .letter { position: relative; width: min(780px, 100%); margin: 0 auto; text-align: center; color: var(--ink); padding: 104px 92px 108px; isolation: isolate; border-radius: 2px;
   background: radial-gradient(ellipse at 30% 0%, var(--silk) 0%, transparent 60%), linear-gradient(170deg, var(--silk), color-mix(in oklch, var(--silk) 70%, var(--ivory)) 70%, var(--ivory));
   box-shadow: 0 1px 0 var(--silk) inset, 0 -1px 0 color-mix(in oklch, var(--taupe) 14%, transparent) inset, 0 1px 2px color-mix(in oklch, var(--taupe) 18%, transparent), 0 6px 12px -4px color-mix(in oklch, var(--taupe) 16%, transparent), 0 34px 70px -24px color-mix(in oklch, var(--ink) 30%, transparent); }
-.letter::before { content: ""; position: absolute; inset: 0; background: url('./assets/paper-texture.webp') repeat; opacity: .34; mix-blend-mode: multiply; z-index: -1; border-radius: inherit; }
+.letter::before { content: ""; position: absolute; inset: 0; background: url('./assets/paper-texture.webp') repeat; opacity: .18; z-index: -1; border-radius: inherit; }
 .letter::after { content: ""; position: absolute; inset: 16px; border: 1.5px solid color-mix(in oklch, var(--antique) 80%, transparent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--silk) 90%, transparent), 0 0 0 5px color-mix(in oklch, var(--champagne) 85%, transparent), inset 0 0 0 1px var(--silk); pointer-events: none; }
 .letter-frame { position: absolute; inset: 34px; border: 1px solid color-mix(in oklch, var(--champagne) 90%, transparent); pointer-events: none;
   background: repeating-linear-gradient(45deg, transparent 0 7px, color-mix(in oklch, var(--champagne) 14%, transparent) 7px 8px), repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in oklch, var(--champagne) 14%, transparent) 7px 8px);
@@ -361,16 +361,16 @@ section[id] { scroll-margin-top: 20px; }
 .berry, .rosette-heart { fill: var(--antique); stroke: none; }
 .corner-rule { stroke-width: .8; opacity: .9; }
 .corner-ring { stroke-width: .6; opacity: .7; }
-.engraved-corner { position: absolute; width: 118px; height: 118px; pointer-events: none; }
+.engraved-corner { position: absolute; width: 150px; height: 150px; pointer-events: none; }
 .corner-tl { top: 22px; left: 22px; }
 .corner-tr { top: 22px; right: 22px; transform: scaleX(-1); }
 .corner-br { bottom: 22px; right: 22px; transform: scale(-1); }
 .corner-bl { bottom: 22px; left: 22px; transform: scaleY(-1); }
-.letter-crest { position: absolute; left: 50%; width: 230px; height: 39px; translate: -50% 0; background: none; pointer-events: none; }
+.letter-crest { position: absolute; left: 50%; width: 280px; height: 48px; translate: -50% 0; background: none; pointer-events: none; }
 .crest-top { top: 20px; }
 .crest-bottom { bottom: 20px; transform: scaleY(-1); }
 .letter-body { position: relative; }
-.ornate-divider { display: block; width: min(280px, 82%); height: 24px; margin: 30px auto; }
+.ornate-divider { display: block; width: min(340px, 86%); height: 30px; margin: 30px auto; stroke-width: 1.15; }
 .ornate-divider .hairline { stroke-width: .7; }
 .letter .blessing-line { font-size: 22px; max-width: 360px; margin: 0 auto 22px; color: color-mix(in oklch, var(--antique) 55%, var(--ink)); }
 .letter-intro { max-width: 420px; margin: 0 auto; font-family: var(--font-display); font-size: 22px; line-height: 1.65; }
@@ -396,11 +396,11 @@ section[id] { scroll-margin-top: 20px; }
 .compliments { font-family: var(--font-display); font-size: 25px; margin: 8px 0 0; }
 @media (max-width: 600px) {
   .letter-section { padding: 28px 10px 44px; }
-  .letter { padding: 78px 30px 82px; }
+  .letter { padding: 84px 38px 88px; }
   .letter::after { inset: 10px; box-shadow: 0 0 0 3px color-mix(in oklch, var(--silk) 90%, transparent), 0 0 0 4px color-mix(in oklch, var(--champagne) 85%, transparent), inset 0 0 0 1px var(--silk); }
   .letter-frame { inset: 22px; padding: 6px; }
   .letter-frame::after { inset: 6px; }
-  .engraved-corner { width: 74px; height: 74px; }
+  .engraved-corner { width: 84px; height: 84px; }
   .corner-tl { top: 14px; left: 14px; } .corner-tr { top: 14px; right: 14px; } .corner-br { bottom: 14px; right: 14px; } .corner-bl { bottom: 14px; left: 14px; }
   .letter-crest { width: 150px; height: 26px; }
   .crest-top { top: 14px; } .crest-bottom { bottom: 14px; }
@@ -408,7 +408,7 @@ section[id] { scroll-margin-top: 20px; }
   .letter .blessing-line { font-size: 19px; }
   .letter-intro { font-size: 19px; }
   .families-label { font-size: 10.5px; letter-spacing: .26em; }
-  .letter-name { font-size: clamp(42px, 13.2vw, 56px); }
+  .letter-name { font-size: clamp(34px, 10.6vw, 50px); white-space: nowrap; }
   .parent-line { font-size: 16px; max-width: 250px; }
   .letter-request { font-size: 19.5px; }
   .letter-facts { grid-template-columns: 1fr; }
@@ -419,4 +419,4 @@ section[id] { scroll-margin-top: 20px; }
   .letter-note { font-size: 19px; }
   .compliments { font-size: 23px; }
 }
-@media (max-width: 374px) { .letter { padding-inline: 24px; } }
+@media (max-width: 374px) { .letter { padding-inline: 32px; } }
