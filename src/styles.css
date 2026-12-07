@@ -264,7 +264,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--antique); outli
 .site-nav { background: var(--silk); color: var(--taupe); padding: 16px 32px; display: flex; justify-content: center; gap: 36px; border-bottom: 1px solid var(--champagne); }
 .site-nav a { font-family: var(--font-sans); font-size: 11px; padding: 8px 2px; text-decoration: none; }
 .site-nav a:hover { color: var(--ink); }
-.letter-section { background: var(--ivory); padding: 62px 24px 82px; }
 .section-label { font-family: var(--font-label); font-size: 15px; font-weight: 500; margin: 0 0 18px; color: var(--taupe); }
 .countdown-section { text-align: center; padding: 75px 24px 82px; background: var(--silk); color: var(--ink); border-block: 1px solid var(--champagne); }
 .section-title { font-family: var(--font-display); font-weight: 500; font-size: 46px; line-height: 1.2; margin: 0 0 24px; }
@@ -353,7 +352,7 @@ section[id] { scroll-margin-top: 20px; }
 .letter::after { content: ""; position: absolute; inset: 16px; border: 1.5px solid color-mix(in oklch, var(--antique) 80%, transparent); box-shadow: 0 0 0 4px color-mix(in oklch, var(--silk) 90%, transparent), 0 0 0 5px color-mix(in oklch, var(--champagne) 85%, transparent), inset 0 0 0 1px var(--silk); pointer-events: none; }
 .letter-frame { position: absolute; inset: 34px; border: 1px solid color-mix(in oklch, var(--champagne) 90%, transparent); pointer-events: none;
   background: repeating-linear-gradient(45deg, transparent 0 7px, color-mix(in oklch, var(--champagne) 14%, transparent) 7px 8px), repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in oklch, var(--champagne) 14%, transparent) 7px 8px);
-  -webkit-mask: none; mask: linear-gradient(#000 0 0) exclude, linear-gradient(#000 0 0) content-box; padding: 9px; }
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; padding: 9px; }
 .letter-frame::after { content: ""; position: absolute; inset: 9px; border: 1px solid color-mix(in oklch, var(--antique) 55%, transparent); }
 .foil-defs { position: absolute; }
 .engraved-corner, .letter-crest, .ornate-divider { fill: none; stroke: url(#letter-foil); stroke-width: 1; stroke-linecap: round; filter: drop-shadow(0 1px 0 var(--silk)) drop-shadow(0 -0.5px 0 color-mix(in oklch, var(--taupe) 25%, transparent)); }
