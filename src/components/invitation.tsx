@@ -124,6 +124,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
     if (failedSourceRef.current === current) return;
     failedSourceRef.current = current;
     const next = current + 1;
+    console.info("[advance]", { current, next, length: filmSources.length });
     if (next < filmSources.length) {
       sourceIndexRef.current = next;
       videoStartedRef.current = false;
