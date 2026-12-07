@@ -1,0 +1,86 @@
+[
+  {
+    "capability": "application-code",
+    "source": "TanStack Start/React single-page invitation at /",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Copy the route, invitation components, event logic, styles, and focused UI dependency."
+  },
+  {
+    "capability": "media-assets",
+    "source": "Four WebP asset pointers, one MP4 asset pointer, and one bundled WebP paper texture",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Copy all media references and the bundled texture; verify every URL loads."
+  },
+  {
+    "capability": "schema",
+    "source": "No database or schema detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "records",
+    "source": "No application records or exports detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "auth-identities",
+    "source": "No authentication detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "authorization",
+    "source": "No roles or protected data detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "external-providers",
+    "source": "Google Fonts, Google Maps directions, and WhatsApp sharing",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Preserve existing URLs and verify directions and sharing links."
+  },
+  {
+    "capability": "public-endpoints",
+    "source": "None detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "callbacks-webhooks-schedules",
+    "source": "None detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "secrets",
+    "source": "No environment variables or credentials detected",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "cutover",
+    "source": "Repository-only migration with no live backend or external caller changes",
+    "outcome": "not_required",
+    "status": "complete",
+    "next_action": "None."
+  },
+  {
+    "capability": "verification",
+    "source": "Routing, event, video, animation-tracking, and thread-path tests plus browser flows",
+    "outcome": "verify",
+    "status": "pending",
+    "next_action": "Run the migrated tests and exercise opening, intro, navigation, calendar, directions, and sharing on desktop and phone."
+  }
+]
