@@ -102,6 +102,9 @@ export function OpeningScreen({ onOpen, leaving = false, film = null, onGone }: 
 export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, hold = false }: { onComplete: () => void; videoSrc?: string; fallbackSrc?: string; onVisible?: (video?: HTMLVideoElement) => void; hold?: boolean }) {
   const [scene, setScene] = useState<"thread" | "arch">("thread");
   const [videoFailed, setVideoFailed] = useState(false);
+  const [sourceIndex, setSourceIndex] = useState(0);
+  // The project's own copy of the film first, the repository's copy when that store is absent.
+  const filmSources = [videoSrc, fallbackSrc].filter((src): src is string => Boolean(src));
   const [videoStage, setVideoStage] = useState<"playing" | "holding" | "fading">("playing");
   const skipRef = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -109,7 +112,30 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const heldRef = useRef(false);
   const highlightRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
-  const usingVideo = Boolean(videoSrc && !videoFailed);
+  const usingVideo = !videoFailed && Boolean(filmSources[sourceIndex]);
+  // A copy of the film that cannot be read hands over to the next one; only the last failure
+  // gives the film up. The ref keeps the count right when several failures land in one tick.
+  const sourceIndexRef = useRef(0);
+  const failedSourceRef = useRef(-1);
+  const advanceFilmSource = () => {
+    // A broken copy announces itself twice — the error event and the rejected play() — and both
+    // arrive while the element still points at that copy. Count the copy that actually failed,
+    // not the index we have already moved on to, so one broken copy costs exactly one handover.
+    const el = videoRef.current;
+    const failing = String(el?.currentSrc || el?.src || "");
+    const observed = filmSources.findIndex((src) => failing === src || failing.endsWith(src));
+    const current = observed >= 0 ? observed : sourceIndexRef.current;
+    if (failedSourceRef.current === current) return;
+    failedSourceRef.current = current;
+    const next = current + 1;
+    if (next < filmSources.length) {
+      sourceIndexRef.current = next;
+      videoStartedRef.current = false;
+      setSourceIndex(next);
+    } else {
+      setVideoFailed(true);
+    }
+  };
 
   // Tell the opening screen the photographic fallback is up instead of the film.
   useEffect(() => {
@@ -127,6 +153,15 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
     setVideoStage((current) => (current === "playing" ? "holding" : current));
   };
 
+  // Switching copies has to clear the previous one's failure first: an element still holding an
+  // error rejects the next copy's play() before that copy has had a chance to load.
+  const loadedIndexRef = useRef(0);
+  useEffect(() => {
+    if (!usingVideo || loadedIndexRef.current === sourceIndex) return;
+    loadedIndexRef.current = sourceIndex;
+    videoRef.current?.load?.();
+  }, [sourceIndex, usingVideo]);
+
   useEffect(() => {
     skipRef.current?.focus();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -139,14 +174,14 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch((err: unknown) => {
           const name = err && typeof err === "object" && "name" in err ? (err as { name?: string }).name : undefined;
-          if (name !== "AbortError") setVideoFailed(true);
+          if (name !== "AbortError") advanceFilmSource();
         });
       }
       const safetyTimer = window.setTimeout(() => {
         if (videoStartedRef.current) {
           handleVideoEnded();
         } else {
-          setVideoFailed(true);
+          advanceFilmSource();
         }
       }, 22000);
       return () => window.clearTimeout(safetyTimer);
@@ -154,7 +189,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
     const sceneTimer = window.setTimeout(() => setScene("arch"), 4500);
     const endTimer = window.setTimeout(onComplete, 15200);
     return () => { window.clearTimeout(sceneTimer); window.clearTimeout(endTimer); };
-  }, [onComplete, usingVideo, videoStage]);
+  }, [onComplete, usingVideo, videoStage, sourceIndex]);
 
   useEffect(() => {
     if (!usingVideo || videoStage === "playing") return;
@@ -247,6 +282,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
         <>
         <video
           ref={videoRef}
+          src={filmSources[sourceIndex]}
           poster={thread}
           crossOrigin="anonymous"
           autoPlay
@@ -269,11 +305,12 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
             }
           }}
           onEnded={handleVideoEnded}
-          onError={() => setVideoFailed(true)}
-        >
-          <source src={videoSrc} type="video/mp4" />
-          {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
-        </video>
+          onError={() => {
+            // One copy of the film that cannot be read only means the next one is tried; the
+            // photographic sequence stands in when neither of them can.
+            advanceFilmSource();
+          }}
+        />
         <ArchAnnouncement highlightRef={highlightRef} inkRef={inkRef} />
         </>
       ) : (

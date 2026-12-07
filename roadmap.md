@@ -10,5 +10,5 @@
 ## Self-contained GitHub handoff
 
 - [x] Put the four images in the repository under `public/media` and reference them by path; the film now has the repository's own copy as its second source.
-- [ ] Push the invitation's source, the four images and the intro film to the original GitHub repository. Blocked: no GitHub connection is visible in this workspace yet.
-- [ ] Verify the film is readable from the repository's own link and the invitation still plays it.
+- [x] Push the invitation's source, the four images and the intro film to the original GitHub repository. `main` is at `2b98e6c` (film handover fix) on top of `c117a4f` (media + media plumbing).
+- [x] Verify the film is readable from the repository's own link and the invitation still plays it: the raw copy serves with byte ranges, and a replay with the project's own copy hidden plays the film from the repository, reveals the announcement, and opens the letter.
