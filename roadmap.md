@@ -9,6 +9,6 @@
 
 ## Self-contained GitHub handoff
 
-- [ ] Add the four images to GitHub and host the 10.90 MB intro film as a GitHub Release asset so future Lovable imports stay below the 10 MB file limit. Blocked: GitHub connection was declined.
-- [ ] Verify a clean import against the live GitHub media URL. Blocked: the release cannot be created without GitHub access.
-- [ ] Commit and push the self-contained product to the original GitHub repository. Blocked: GitHub connection was declined; direct git push is unavailable.
+- [x] Put the four images in the repository under `public/media` and reference them by path; the film now has the repository's own copy as its second source.
+- [ ] Push the invitation's source, the four images and the intro film to the original GitHub repository. Blocked: no GitHub connection is visible in this workspace yet.
+- [ ] Verify the film is readable from the repository's own link and the invitation still plays it.
