@@ -4,13 +4,9 @@ import { Button } from "@/components/ui/button";
 import { announcement, bismillah, coupleNames, createCalendar, dua, event, getCountdown, whatsappUrl } from "@/lib/event";
 import { ARCH_VIDEO, announcementReveal, archMatrix3d, videoBox } from "@/lib/arch-tracking";
 import { ThreadMatchCut, type FilmSource } from "@/components/thread-match-cut";
-import damaskAsset from "@/assets/opening-damask.webp.asset.json";
-import cardAsset from "@/assets/opening-card.webp.asset.json";
-import threadAsset from "@/assets/royal-ivory-thread.webp.asset.json";
-import archAsset from "@/assets/royal-ivory-arch.webp.asset.json";
+import { MEDIA } from "@/lib/media";
 
-const thread = threadAsset.url;
-const arch = archAsset.url;
+const { damask, card, thread, arch } = MEDIA;
 
 function FineDivider() {
   return <div className="fine-divider" aria-hidden="true"><span /></div>;
@@ -76,9 +72,9 @@ export function OpeningScreen({ onOpen, leaving = false, film = null, onGone }: 
 
   return (
     <main className={`opening${leaving ? " is-leaving" : ""}${fading ? " is-fading" : ""}`} inert={leaving} aria-hidden={leaving ? true : undefined}>
-      <img className="opening-background" src={damaskAsset.url} width={1536} height={1024} alt="" fetchPriority="high" />
+      <img className="opening-background" src={damask} width={1536} height={1024} alt="" fetchPriority="high" />
       <div className="opening-card">
-        <img className="opening-card-paper" src={cardAsset.url} width={1024} height={1536} alt="" fetchPriority="high" />
+        <img className="opening-card-paper" src={card} width={1024} height={1536} alt="" fetchPriority="high" />
         <div className="opening-content">
           <div className="opening-heading">
             <p className="opening-eyebrow">A SPECIAL INVITATION</p>
@@ -103,7 +99,7 @@ export function OpeningScreen({ onOpen, leaving = false, film = null, onGone }: 
 // Until then, real photographic scenes use restrained camera and lighting transitions.
 // While `hold` is set the video waits on its first frame (the opening card is still handing over);
 // `onVisible` then reports that frame is up, and playback starts the moment `hold` clears.
-export function CinematicIntro({ onComplete, videoSrc, onVisible, hold = false }: { onComplete: () => void; videoSrc?: string; onVisible?: (video?: HTMLVideoElement) => void; hold?: boolean }) {
+export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, hold = false }: { onComplete: () => void; videoSrc?: string; fallbackSrc?: string; onVisible?: (video?: HTMLVideoElement) => void; hold?: boolean }) {
   const [scene, setScene] = useState<"thread" | "arch">("thread");
   const [videoFailed, setVideoFailed] = useState(false);
   const [videoStage, setVideoStage] = useState<"playing" | "holding" | "fading">("playing");
@@ -251,8 +247,8 @@ export function CinematicIntro({ onComplete, videoSrc, onVisible, hold = false }
         <>
         <video
           ref={videoRef}
-          src={videoSrc}
           poster={thread}
+          crossOrigin="anonymous"
           autoPlay
           muted
           playsInline
@@ -274,7 +270,10 @@ export function CinematicIntro({ onComplete, videoSrc, onVisible, hold = false }
           }}
           onEnded={handleVideoEnded}
           onError={() => setVideoFailed(true)}
-        />
+        >
+          <source src={videoSrc} type="video/mp4" />
+          {fallbackSrc && <source src={fallbackSrc} type="video/mp4" />}
+        </video>
         <ArchAnnouncement highlightRef={highlightRef} inkRef={inkRef} />
         </>
       ) : (
