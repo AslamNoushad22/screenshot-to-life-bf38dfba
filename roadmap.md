@@ -9,6 +9,6 @@
 
 ## Self-contained GitHub handoff
 
-- [ ] Bundle the original media so a future import reproduces the invitation without project-specific asset links.
-- [ ] Verify the invitation and tests using only repository-contained media.
-- [ ] Commit and push the self-contained product to the original GitHub repository.
+- [ ] Add the four images to GitHub and host the 10.90 MB intro film as a GitHub Release asset so future Lovable imports stay below the 10 MB file limit. Blocked: GitHub connection was declined.
+- [ ] Verify a clean import against the live GitHub media URL. Blocked: the release cannot be created without GitHub access.
+- [ ] Commit and push the self-contained product to the original GitHub repository. Blocked: GitHub connection was declined; direct git push is unavailable.
