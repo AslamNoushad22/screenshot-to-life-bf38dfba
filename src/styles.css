@@ -384,7 +384,7 @@ section[id] { scroll-margin-top: 20px; }
 .letter-and::after { transform: scaleX(-1); }
 .letter-label { font-family: var(--font-caps); font-size: 11.5px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--antique); margin: 0 0 10px; padding-left: .34em; text-shadow: 0 1px 0 var(--silk); }
 .letter-request { font-family: var(--font-display); font-size: 23px; line-height: 1.55; max-width: 440px; margin: 0 auto; }
-.letter-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 34px auto 0; max-width: 520px; border-block: 1px solid color-mix(in oklch, var(--champagne) 80%, transparent); position: relative; }
+.letter-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 34px auto 0; max-width: 580px; border-block: 1px solid color-mix(in oklch, var(--champagne) 80%, transparent); position: relative; }
 .letter-facts::before { content: ""; position: absolute; inset: 3px 0; border-block: 1px solid color-mix(in oklch, var(--champagne) 45%, transparent); pointer-events: none; }
 .letter-fact { padding: 26px 18px 24px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .letter-fact + .letter-fact { border-left: 1px solid color-mix(in oklch, var(--champagne) 80%, transparent); }
