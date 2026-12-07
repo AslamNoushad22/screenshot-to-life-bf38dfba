@@ -113,12 +113,17 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
   const highlightRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLDivElement>(null);
   const usingVideo = !videoFailed && Boolean(filmSources[sourceIndex]);
-  console.info("[film]", filmSources.length, sourceIndex, videoFailed, scene);
   // A copy of the film that cannot be read hands over to the next one; only the last failure
   // gives the film up. The ref keeps the count right when several failures land in one tick.
   const sourceIndexRef = useRef(0);
+  const failedSourceRef = useRef(-1);
   const advanceFilmSource = () => {
-    const next = sourceIndexRef.current + 1;
+    // A broken copy announces itself twice — the error event and the rejected play() — so a
+    // source that has already reported a failure cannot consume a second handover.
+    const current = sourceIndexRef.current;
+    if (failedSourceRef.current === current) return;
+    failedSourceRef.current = current;
+    const next = current + 1;
     if (next < filmSources.length) {
       sourceIndexRef.current = next;
       videoStartedRef.current = false;
