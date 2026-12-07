@@ -170,7 +170,7 @@ export function CinematicIntro({ onComplete, videoSrc, fallbackSrc, onVisible, h
     const sceneTimer = window.setTimeout(() => setScene("arch"), 4500);
     const endTimer = window.setTimeout(onComplete, 15200);
     return () => { window.clearTimeout(sceneTimer); window.clearTimeout(endTimer); };
-  }, [onComplete, usingVideo, videoStage]);
+  }, [onComplete, usingVideo, videoStage, sourceIndex]);
 
   useEffect(() => {
     if (!usingVideo || videoStage === "playing") return;
